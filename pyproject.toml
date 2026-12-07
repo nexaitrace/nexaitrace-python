@@ -9,7 +9,7 @@ description = "Send your AI agent's OpenTelemetry traces to NexAITrace, self-hos
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 authors = [{ name = "NexSevai Technologies", email = "hello@nexsevai.com" }]
 keywords = ["opentelemetry", "ai-agents", "llm", "observability", "tracing", "monitoring", "self-hosted"]
 classifiers = [
