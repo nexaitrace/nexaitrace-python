@@ -19,7 +19,7 @@ from opentelemetry.sdk.resources import Resource
 from opentelemetry.sdk.trace import TracerProvider
 from opentelemetry.sdk.trace.export import BatchSpanProcessor, SimpleSpanProcessor
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 __all__ = ["init", "agent_span", "tool_span", "__version__"]
 
 DEFAULT_ENDPOINT = "http://localhost:8000"

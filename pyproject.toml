@@ -11,7 +11,7 @@ license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.10"
 authors = [{ name = "NexSevai Technologies", email = "hello@nexsevai.com" }]
-keywords = ["opentelemetry", "ai-agents", "llm", "observability", "tracing", "monitoring", "self-hosted"]
+keywords = ["opentelemetry", "ai-agents", "openai-agents", "llm", "observability", "tracing", "monitoring", "self-hosted"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
@@ -25,7 +25,8 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-test = ["pytest>=7"]
+openai-agents = ["openai-agents>=0.1"]
+test = ["pytest>=7", "openai-agents>=0.1"]
 
 [project.urls]
 Homepage = "https://nexaitrace.com"

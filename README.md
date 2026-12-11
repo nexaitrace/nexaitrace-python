@@ -42,9 +42,34 @@ nexaitrace.init(service_name="support-bot")
 LangchainInstrumentor().instrument()
 ```
 
-Which instrumentation to use for each framework (OpenAI Agents SDK, CrewAI, LlamaIndex, Pydantic AI, Semantic
-Kernel, AutoGen, Anthropic and more): [framework guide](https://nexaitrace.com/docs/frameworks), also
+Which instrumentation to use for each framework (CrewAI, LlamaIndex, Pydantic AI, Semantic Kernel, AutoGen,
+Anthropic and more): [framework guide](https://nexaitrace.com/docs/frameworks), also
 [on GitHub](https://github.com/nexaitrace/docs).
+
+### OpenAI Agents SDK
+
+The Agents SDK has its own tracing. This package adds a tracing processor to it:
+
+```bash
+pip install "nexaitrace[openai-agents]"
+```
+
+```python
+import nexaitrace
+from nexaitrace.openai_agents import instrument
+
+nexaitrace.init(service_name="support-bot")
+instrument()          # each Runner.run() is now one run in NexAITrace
+```
+
+Each Agents SDK trace becomes one run with its agents, function tools (failures included), model calls (model and
+tokens), handoffs and guardrails. A trace's `group_id` becomes the conversation ID. Options:
+
+- `instrument(replace_default=True)` sends traces to NexAITrace only, not also to OpenAI's trace dashboard.
+- `instrument(include_content=True)` also records tool arguments and results. Off by default: they can hold
+  personal data.
+
+To add it yourself instead: `agents.add_trace_processor(NexAITraceProcessor())`, from `nexaitrace.openai_agents`.
 
 ### Your own agent loop
 
